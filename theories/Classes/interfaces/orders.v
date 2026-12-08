@@ -1,4 +1,4 @@
-Require Import HoTT.Classes.interfaces.abstract_algebra.
+Require Import HoTT.Basics.Trunc HoTT.Classes.interfaces.abstract_algebra.
 
 Generalizable Variables A.
 
@@ -96,6 +96,32 @@ Section order_maps.
     ; order_embedding_reflecting :: OrderReflecting }.
 
 End order_maps.
+
+Instance id_order_preserving {A : Type} {Ale : Le A} : OrderPreserving (@id A)
+  := fun _ _ p => p.
+
+Section composition.
+  Context {A B C} `{Le A} `{Le B} `{Le C} (f : A -> B) (g : B -> C).
+
+  Instance compose_order_preserving:
+    OrderPreserving f -> OrderPreserving g -> OrderPreserving (g ∘ f).
+  Proof.
+  red;intros. unfold Compose.
+  do 2 apply (order_preserving _).
+  trivial.
+  Qed.
+End composition.
+
+#[export]
+Hint Extern 4 (OrderPreserving (_ ∘ _)) =>
+  class_apply @compose_order_preserving : typeclass_instances.
+
+#[export] Instance ishprop_orderpreserving `{Funext} {A B : Type} {Ale : Le A}
+  {Ble : Le B} `{!is_mere_relation B Ble} (f : A -> B)
+  : IsHProp (OrderPreserving f).
+Proof.
+  unfold OrderPreserving; exact _.
+Defined.
 
 Section srorder_maps.
   Context {A B : Type} {Alt: Lt A} {Blt: Lt B} (f : A -> B).

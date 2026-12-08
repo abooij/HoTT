@@ -150,6 +150,9 @@ corresponding file `Foo.v` that imports everything in the subdirectory.
 
 - `Analysis/*`: Files related to analysis.
 
+- `DomainTheory/*`: Files related to domain theory, such as
+  directed-complete partial orders.
+
 - `Sets/*`: Files related to set theory.
 
 - `Spaces/*`: Files involving various spaces, including `Spaces/Nat/*`,
