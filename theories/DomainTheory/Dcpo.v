@@ -237,7 +237,10 @@ Section SubdcpoTheory.
     - intros I x d.
       exists (dcpo_sup (pr1 o x) d;
               issubdcpo B I (pr1 o x) d (fun i => (x i).2)).
-      exact (issup_dcpo_sup (pr1 o x) d).
+      split.
+      + exact (fst (issup_dcpo_sup (pr1 o x) d)).
+      + intros b ub.
+        exact (snd (issup_dcpo_sup (pr1 o x) d) b.1 ub).
   Defined.
 
   #[export] Instance isscottcontinuous_pr1_subdcpo
